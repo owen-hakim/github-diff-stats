@@ -24,7 +24,7 @@ const layoutPage = (content) => `<!doctype html><html data-color-mode="light" da
 // GitHub's files tab spans the window; its conversation tab is centered at 1280px.
 const fullWidthPage = layoutPage('<div style="padding:24px 32px 0"><h1 style="margin:0">Full-width files tab</h1><div style="height:1200px"></div><div id="diff-b2e7824aa96dc7ad1222d6a918b16741019545486e63b99884359596efcfc21d">src/widget.js</div><div style="height:1800px"></div></div>');
 const centeredPage = layoutPage('<div style="box-sizing:border-box;max-width:1280px;margin:0 auto;padding:24px 32px 0"><h1 style="margin:0">Centered conversation</h1><div style="height:3000px"></div></div>');
-const extension = resolve(__dirname, "../extension");
+const extension = process.env.DIFF_STATS_EXTENSION_PATH ? resolve(process.env.DIFF_STATS_EXTENSION_PATH) : resolve(__dirname, "../extension");
 const profile = mkdtempSync(join(tmpdir(), "github-diff-stats-browser-"));
 const replacement = `diff --git a/src/new.js b/src/new.js
 new file mode 100644

@@ -21,6 +21,12 @@ No build, account, API token, or Chrome Web Store upload is needed. To update,
 replace the folder's contents with a newer release, then click the reload icon on
 the extension's card in `chrome://extensions`.
 
+In Vivaldi, use `vivaldi://extensions` for the same steps. If filenames aren't
+clickable, check the extension's **Details → Version** and **Loaded from** path.
+File links require 1.5.1 or later. An extracted ZIP folder is a separate copy from
+the repository's `extension/` folder; pulling source changes doesn't update it.
+Reload both the extension and open GitHub pages after updating.
+
 ### Firefox and Zen
 
 Download `github-diff-stats-firefox.xpi` from the latest release. It needs Firefox 128
@@ -139,6 +145,12 @@ and [conditional-compilation reference](https://doc.rust-lang.org/reference/cond
 
 ## Verify
 
+To rebuild the installable copies from the current source, run
+`python3 scripts/package.py`. This updates `github-diff-stats/extension/`,
+`github-diff-stats.zip`, and `github-diff-stats-firefox.xpi` together. These are
+generated, ignored files; rebuild them after pulling source updates if the browser
+loads the extracted folder.
+
 From this directory, run `node --test tests/*.test.cjs`. Tests cover classification,
 diff parsing, malformed responses, request routing (including Firefox's
 background-script loading), authentication handling, and the upgrade of saved
@@ -153,6 +165,9 @@ With Playwright installed, run `NODE_PATH=/path/to/node_modules node
 tests/browser-smoke.cjs`. Set `DIFF_STATS_LIVE_TEST=1` to also verify a real public
 PR. Browser fixtures test private-session cookie delivery using a synthetic
 cookie; they don't establish access to a real private repository.
+Set `DIFF_STATS_EXTENSION_PATH=github-diff-stats/extension` to run the same browser
+checks against the rebuilt Chrome copy, including clickable filenames and scrolling
+to the selected diff.
 
 Chrome's [network request documentation](https://developer.chrome.com/docs/extensions/develop/concepts/network-requests)
 and [cookie documentation](https://developer.chrome.com/docs/extensions/develop/concepts/storage-and-cookies)
